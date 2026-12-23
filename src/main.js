@@ -53,8 +53,9 @@ const mm = (v) => String(Math.round(v * 10) / 10);
 const size = (list) => `${list.map(mm).join(" × ")} mm`;
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-function summary({ inside, outside, cells, smallest, parts }, list) {
+function summary({ note, inside, outside, cells, smallest, parts }, list) {
   const lines = [];
+  if (note) lines.push(note);
   if (inside) lines.push(`Inside <strong>${size(inside)}</strong>, outside ${size(outside)}`);
   if (cells > 1) lines.push(`${count(cells, "compartment")}, the smallest ${size(smallest)}`);
   lines.push(`${count(parts.length, "part")} on <strong>${count(list.length, "sheet")}</strong>, ${mm(cutLength(list) / 1000)} m to cut`);
@@ -64,7 +65,7 @@ function summary({ inside, outside, cells, smallest, parts }, list) {
 createGenerator({
   page: {
     title: "Laser Generator",
-    sub: "Boxes and dividers for the laser cutter, from plywood, MDF or acrylic. All values in mm.",
+    sub: "Boxes, dividers and stands for the laser cutter, from plywood, MDF or acrylic. All values in mm.",
     repo: "laser-generator",
     version,
   },
@@ -92,7 +93,7 @@ createGenerator({
   },
   exports({ kind, P, result }) {
     if (!result?.list) return [];
-    const { list } = result, base = [kind, ...["w", "d", "h"].filter((k) => k in P).map((k) => mm(P[k]))].join("_");
+    const { list } = result, base = KINDS[kind].file?.(P) ?? [kind, ...["w", "d", "h"].filter((k) => k in P).map((k) => mm(P[k]))].join("_");
     const name = (i) => (list.length > 1 ? `${base}_sheet${i + 1}` : base);
     const image = (i) => svg(list[i], name(i));
     const save = (i, label, part) => [

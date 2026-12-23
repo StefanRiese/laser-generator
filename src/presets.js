@@ -29,3 +29,13 @@ export const DRAWER_PRESETS = [
   { name: "Small parts", values: { w: 250, d: 200, h: 25, cols: 8, rows: 6 } },
   { name: "Bottles in a crate", values: { w: 270, d: 180, h: 120, cols: 3, rows: 2 } },
 ];
+export const STAND_PRESETS = [
+  { name: "Phone, upright", values: {} },
+  { name: "Phone, on its side", values: { w: 155, h: 75, tilt: 65 } },
+  { name: "Tablet", values: { w: 250, h: 175, th: 10, tilt: 65 } },
+  { name: "Tablet, for drawing", values: { w: 250, h: 175, th: 10, tilt: 28, cable: 0, lift: 5 } },
+  { name: "Cookbook", values: { w: 220, h: 280, th: 35, tilt: 68, cable: 0, lift: 5, lip: 20 } },
+  { name: "Laptop", values: { type: 1 } },
+  { name: "Laptop, high, for a separate keyboard", values: { type: 1, lh: 140, la: 15 } },
+  { name: "Headphones", values: { type: 2 } },
+];

@@ -75,12 +75,33 @@ for (const big of [false, true]) test(`the bent wall closes round the box, in ${
   assert.ok(Math.abs(across - length) < 1e-3, "length of the wall");
 });
 
+test("stands: the device fits, does not tip over, and all tabs sit in their holes", () => {
+  const K = KINDS.stand, rnd = random(5);
+  const cases = K.presets.map((p) => p.values);
+  for (let i = 0; i < 60; i++) cases.push({ w: 70 + rnd() * 250, h: 70 + rnd() * 250, th: 6 + rnd() * 40, tilt: 25 + rnd() * 55, lift: rnd() * 40, t: 2 + rnd() * 3 });
+  for (let i = 0; i < 40; i++) cases.push({ type: 1, ld: 170 + rnd() * 200, lw: 250 + rnd() * 150, lh: 50 + rnd() * 150, la: rnd() * 35, t: 3 + rnd() * 2 });
+  for (const values of cases) {
+    const P = { ...K.defaults, ...values }, { parts, device: d, outside: [W, D] } = K.layout(P), label = JSON.stringify(values);
+    const side = parts[0], tabs = side.holes.filter((h) => h.length === 4);
+    for (const h of tabs) {
+      const c = [0, 1].map((k) => h.reduce((s, p) => s + p[k], 0) / 4);
+      assert.equal(at(parts, P.t, [P.type === 2 ? (P.base - P.hx) / 2 + P.t / 2 : P.t / 2, ...c]).length, 1, `${label}: empty hole`);
+    }
+    if (!d) continue;
+    for (let i = 0; i < 1500; i++) {
+      const p = [rnd() * W, ...d.at(0.01 + rnd() * (d.th - 0.02), 0.01 + rnd() * d.h)];
+      assert.deepEqual(at(parts, P.t, p), [], `${label}: in the way of the device`);
+    }
+    assert.ok(d.centre > 5 && d.centre < D - 5, `${label}: tips over, ${d.centre} of ${D}`);
+  }
+});
+
 for (let part = 0; part < 4; part++) {
   test(`random settings ${part + 1}`, () => {
     const rnd = random(100 + part);
     let built = 0;
     for (let n = 0; n < 150; n++) {
-      const kind = ["box", "box", "round", "drawer"][n % 4], values = {};
+      const kind = ["box", "box", "round", "drawer", "stand", "stand"][n % 6], values = {};
       for (const p of KINDS[kind].params) {
         if (rnd() < 0.5 || p.key.startsWith("sheet")) continue;
         if (p.options) values[p.key] = p.options[Math.floor(rnd() * p.options.length)].v;
@@ -90,7 +111,7 @@ for (let part = 0; part < 4; part++) {
       }
       try { check(kind, values, `${kind} ${JSON.stringify(values)}`, 1200); built++; } catch (e) {
         // sizes that cannot work have to say so, everything else is a mistake
-        if (!/^(the box is too|too many|the dividers are|one compartment)/.test(e.message)) throw e;
+        if (!/^(the box is too|too many|the dividers are|the stand is too|one compartment)/.test(e.message)) throw e;
       }
     }
     assert.ok(built > 60, `only ${built} built`);

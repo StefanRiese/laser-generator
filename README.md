@@ -4,13 +4,14 @@
 
 **[Open the generator](https://stefanriese.github.io/laser-generator/)**
 
-Boxes, rounded boxes with a bendable wall and drawer dividers for the laser cutter. It runs in your browser: set the size,
+Boxes, rounded boxes with a bendable wall, drawer dividers and stands for the laser cutter. It runs in your browser: set the size,
 see it put together in 3D, download the cutting sheets as SVG or DXF. Nothing is uploaded.
 
 | | Light mode | Dark mode |
 |---|---|---|
 | **Put together** | ![Box with six compartments pulled apart in the 3D view](docs/screenshot.png) | ![Rounded box with a lid in dark mode](docs/screenshot-dark.png) |
 | **To cut** | ![All parts of a box on two cutting sheets](docs/screenshot-sheets.png) | ![Drawer dividers in dark mode](docs/screenshot-drawer-dark.png) |
+| **Stands** | ![Phone stand with an opening for the cable](docs/screenshot-stand.png) | ![Tablet stand for drawing in dark mode](docs/screenshot-stand-dark.png) |
 
 ## What you can make
 
@@ -22,6 +23,9 @@ the front, a pattern of holes in the walls.
 If the wall is longer than the laser bed it becomes a front and a back half.
 
 **Dividers** – only the grid, for a drawer or a box you already have.
+
+**Stand** – for a phone, tablet or book, for a laptop, or for headphones: two side plates joined by panels. Enter the size of the
+device and the angle; the feet reach back beyond its middle, so that it does not tip over. The device lies on both side plates, so it has to be wider than the stand.
 
 **Fit test** – small pieces to cut first, see below.
 
@@ -65,7 +69,7 @@ The page, form and 3D view come from [3d-generator](https://github.com/StefanRie
 |---|---|
 | `src/shape.js` | flat shapes: rectangles put together, offset, rounding |
 | `src/common.js`, `src/dividers.js`, `src/text.js` | fingers, bendable corners, patterns, lid, dividers, text |
-| `src/box.js`, `src/round.js`, `src/drawer.js`, `src/fit.js` | what can be made, with its settings |
+| `src/box.js`, `src/round.js`, `src/drawer.js`, `src/stand.js`, `src/fit.js` | what can be made, with its settings |
 | `src/sheet.js`, `src/files.js` | width of the cut, layout on sheets, SVG and DXF |
 | `src/scene.js`, `src/main.js` | 3D view and page |
 | `src/presets.js` | the samples |

@@ -1,9 +1,9 @@
 {
   "name": "laser-generator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Web generator for laser-cut boxes, bendable walls and drawer dividers",
+  "description": "Web generator for laser-cut boxes, bendable walls, drawer dividers and stands",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

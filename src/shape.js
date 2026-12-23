@@ -149,6 +149,24 @@ export function roundCorners(loop, where, r) {
   }));
 }
 
+/** Rounds all corners that stick out, whatever their angle, but not those for which keep(point) is true. */
+export function fillet(loop, r, keep = () => false) {
+  const n = loop.length;
+  if (!r) return tidy(loop);
+  return tidy(loop.flatMap((b, i) => {
+    const a = loop[(i + n - 1) % n], c = loop[(i + 1) % n], la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+    const u = [(a[0] - b[0]) / la, (a[1] - b[1]) / la], v = [(c[0] - b[0]) / lc, (c[1] - b[1]) / lc];
+    const half = Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1]))) / 2;
+    if (v[0] * u[1] - v[1] * u[0] <= 0 || half > 1.45 || keep(b)) return [b];
+    const d = Math.min(r / Math.tan(half), 0.45 * la, 0.45 * lc), R = d * Math.tan(half), k = R / Math.sin(half) / Math.hypot(u[0] + v[0], u[1] + v[1]);
+    const m = [b[0] + (u[0] + v[0]) * k, b[1] + (u[1] + v[1]) * k];
+    const a0 = Math.atan2(b[1] + u[1] * d - m[1], b[0] + u[0] * d - m[0]);
+    let turn = Math.atan2(b[1] + v[1] * d - m[1], b[0] + v[0] * d - m[0]) - a0;
+    if (turn < 0) turn += 2 * Math.PI;
+    return arc(m[0], m[1], R, a0, a0 + turn);
+  }));
+}
+
 /** Mirrored left to right within the width w. */
 export const mirror = (loop, w) => loop.map(([x, y]) => [w - x, y]).reverse();
 export const move = (loop, dx, dy) => loop.map(([x, y]) => [x + dx, y + dy]);

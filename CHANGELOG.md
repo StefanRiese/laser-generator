@@ -6,6 +6,13 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- Stands: for a phone, tablet or book, with room and an opening for the charging cable; for a laptop; for headphones.
+  With 8 samples.
+
 ## [0.1.0] - 2026-12-23
 
 First version.
