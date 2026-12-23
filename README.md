@@ -2,6 +2,8 @@
 
 # Laser Generator
 
+**[Open the generator](https://stefanriese.github.io/laser-generator/)**
+
 Boxes, rounded boxes with a bendable wall and drawer dividers for the laser cutter. It runs in your browser: set the size,
 see it put together in 3D, download the cutting sheets as SVG or DXF. Nothing is uploaded.
 
