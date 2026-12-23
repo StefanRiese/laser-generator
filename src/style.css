@@ -1,0 +1,9 @@
+@import "3d-generator/style.css";
+
+/* space between the buttons below the settings and the download section */
+.actions { padding-bottom: 20px; }
+#toggles label[hidden] { display: none; }
+
+/* four kinds in two rows */
+.kinds { flex-wrap: wrap; }
+.kinds button { flex: 1 0 40%; }

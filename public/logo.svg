@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Laser Generator</title>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="#d9661a"/>
+  <!-- panel with fingers -->
+  <path d="M12 53V31h8v-6h8v6h8v-6h8v6h8v22z" fill="#fff"/>
+  <!-- beam and the cut it makes -->
+  <path d="M40 9v16" stroke="#5c2606" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M20 39h24v7H20z" fill="none" stroke="#5c2606" stroke-width="2.5" stroke-dasharray="4 2.5"/>
+</svg>
